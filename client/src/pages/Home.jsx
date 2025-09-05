@@ -4,8 +4,8 @@ import { useNavigate } from "react-router-dom";
 
 export const Home = () => {
     const { socket } = useSocket();
-    const [email, setEmail] = useState();
-    const [roomId, setRoomId] = useState();
+    const [email, setEmail] = useState("");
+    const [roomId, setRoomId] = useState("");
     const navigate = useNavigate();
 
     const handleRoomJoined = useCallback(({ roomId }) => {

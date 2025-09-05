@@ -1,16 +1,22 @@
-
+import http from 'http';
 import express from 'express';
 import bodyParser from 'body-parser';
 import { Server } from 'socket.io';
+import path from "path";
 
+const PORT = 8000;
+const __dirname = path.resolve();
 const app = express();
-app.use(bodyParser.json());
-
-const server = app.listen(8000, () => console.log('HTTP & Socket.IO server running on port: 8000'));
+const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: "*" } });
 
 const emailToSocketMapping = new Map();
 const socketToEmailMapping = new Map();
+
+app.use(bodyParser.json());
+app.use(express.static(path.join(__dirname, "../client/dist")));
+
+app.get(/.*/, (req, res) => res.sendFile(path.join(__dirname, "..", 'client', "dist", "index.html")));
 
 io.on('connection', (socket) => {
 
@@ -46,3 +52,6 @@ io.on('connection', (socket) => {
         }
     });
 });
+
+
+server.listen(PORT, "0.0.0.0", () => console.log(`server is running on port ${PORT}`));
