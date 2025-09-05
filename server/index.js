@@ -37,5 +37,12 @@ io.on('connection', (socket) => {
         const { emailId, ans } = data;
         const socketId = emailToSocketMapping.get(emailId);
         socket.to(socketId).emit('call-accepted', { ans });
-    })
+    });
+
+    socket.on('ice-candidate', ({ to, candidate }) => {
+        const socketId = emailToSocketMapping.get(to);
+        if (socketId) {
+            socket.to(socketId).emit('ice-candidate', { candidate });
+        }
+    });
 });

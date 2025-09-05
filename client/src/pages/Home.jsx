@@ -23,7 +23,7 @@ export const Home = () => {
 
     return <div className='homepage-container'>
         <div className="input-container">
-            <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Enter your email here" />
+            <input type="text" value={email} onChange={e => setEmail(e.target.value)} placeholder="Enter your email here" />
             <input type="text" value={roomId} onChange={e => setRoomId(e.target.value)} placeholder="Enter room code here" />
             <button onClick={handleRoomJoin}>Enter Room</button>
         </div>
